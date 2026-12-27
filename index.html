@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TakeTandem</title>
+<meta name="description" content="Paste your script. Hear every line, say it back, and get a finished voiceover in your own voice. Free, and your voice stays on your computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='24' rx='8' fill='%23ffc83e' stroke='%231f1211' stroke-width='2.5'/%3E%3Ccircle cx='12' cy='16' r='3'/%3E%3Ccircle cx='20' cy='16' r='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>TakeTandem</strong><span id="count" role="status"></span></header>
+
+<main id="start">
+  <div class="hello">
+    <svg class="robot" viewBox="0 0 120 130" aria-hidden="true"><use href="#robot"/><path d="M50 91q10 12 20 0" fill="none" stroke="#1f1211" stroke-width="4.5" stroke-linecap="round"/></svg>
+    <div><h1>I read your script. You say it back.</h1>
+    <p>One line at a time, until you have a finished voiceover in your own voice. It is free, and your voice stays on your computer.</p></div>
+  </div>
+  <form id="form" class="card">
+    <label for="script">Your script, in English</label>
+    <textarea id="script" rows="8"></textarea>
+    <p id="wrong" role="alert"></p>
+    <div class="row">
+      <label>Example voice <select id="voice"></select></label>
+      <label>Speed <select id="speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.12">Lively</option></select></label>
+      <button class="main" id="go">Start</button>
+    </div>
+    <p id="safari" role="note" hidden>The example voice may not start in Safari. Please open this page in Chrome or Firefox.</p>
+    <p class="small">The first time, a 92 MB voice is downloaded to this browser. After that it is kept.</p>
+  </form>
+</main>
+
+<main id="studio" hidden>
+  <fieldset id="modes">
+    <legend class="hide">How do you want to record?</legend>
+    <label><input type="radio" name="mode" id="automatic"><span>Automatic</span></label>
+    <label><input type="radio" name="mode" id="manual"><span>One line at a time</span></label>
+    <p id="help"></p>
+  </fieldset>
+  <div class="scene">
+    <svg class="robot" id="bot" viewBox="0 0 120 130" aria-hidden="true"><use href="#robot"/><rect id="mouth" x="50" y="94" width="20" height="4" rx="2"/></svg>
+    <div><p id="state"></p><div class="bubble"><p id="line"></p></div></div>
+  </div>
+  <div id="now"><i aria-hidden="true"></i><p id="say" role="status"></p></div>
+  <div class="row">
+    <button id="flow" class="main big">Start</button>
+    <button id="record" class="main big">Record</button>
+    <button id="listen">Listen to the example</button>
+    <button id="mine">Hear my recording</button>
+    <button id="back">Back</button>
+    <button id="next">Next</button>
+    <button id="erase">Erase this recording</button>
+  </div>
+  <p class="small" id="keys"></p>
+  <div class="card">
+    <svg id="tune" role="img" aria-label="The melody of the example and of your voice"></svg>
+    <p class="key"><span class="e">Example</span><span class="y" id="you">You</span><span class="small">Higher on the picture is a higher voice.</span></p>
+  </div>
+  <section class="card">
+    <h2>Your voiceover</h2>
+    <p id="ready"></p>
+    <div class="row">
+      <label>Room noise <select id="clean"><option value="0">Off, I clean it myself</option><option value="12">Clean a little</option><option value="100" selected>Clean fully</option></select></label>
+      <label>Long pauses in a line <select id="voids"><option value="99">Keep</option><option value="0.35" selected>Shorten</option><option value="0.18">Very short</option></select></label>
+    </div>
+    <div class="row"><button id="play">Play all</button><button id="save" class="main">Save sound (WAV)</button><button id="captions">Save captions (SRT)</button></div>
+    <p id="made" role="status"></p>
+  </section>
+  <details class="card"><summary>All lines</summary><ol id="all"></ol></details>
+  <div class="row"><label id="mics" hidden>Microphone <select id="mic"></select></label><button id="new">Change the script</button><button id="restart">Erase all and start over</button></div>
+</main>
+
+<svg width="0" height="0" aria-hidden="true"><defs><g id="robot" stroke-linecap="round">
+  <g fill="none" stroke="#ffc83e" stroke-width="4"><path d="M44 12q-7 7-5 17M76 12q7 7 5 17M35 3Q22 15 26 31M85 3q13 12 9 28"/></g>
+  <path d="M60 24v14" stroke="#1f1211" stroke-width="5"/><circle cx="60" cy="20" r="6" fill="#fff" stroke="#1f1211" stroke-width="4"/>
+  <path d="M38 120h12M70 120h12" stroke="#1f1211" stroke-width="12"/>
+  <rect x="22" y="38" width="76" height="78" rx="22" fill="#ffc83e" stroke="#1f1211" stroke-width="4"/>
+  <circle cx="45" cy="70" r="12" fill="#fff"/><circle cx="75" cy="70" r="12" fill="#fff"/><circle cx="45" cy="71" r="6.5" fill="#1f1211"/><circle cx="75" cy="71" r="6.5" fill="#1f1211"/><circle cx="47.5" cy="68.5" r="2" fill="#fff"/><circle cx="77.5" cy="68.5" r="2" fill="#fff"/>
+</g></defs></svg>
+<noscript>TakeTandem needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

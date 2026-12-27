@@ -1,0 +1,69 @@
+:root { --coral: #ff6b4d; --ray: #ff7e64; --sun: #ffc83e; --ink: #1f1211; --paper: #fff8ec; --blue: #1d5fd0; --red: #d92f1c; --soft: #6b5450 }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+html { background: var(--coral) }
+body { margin: 0; min-height: 100vh; color: var(--ink); font: 17px/1.5 ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+  background: repeating-conic-gradient(from 0deg at 50% 260px, var(--coral) 0 12deg, var(--ray) 12deg 24deg) fixed }
+header, main { width: min(920px, 100% - 32px); margin-inline: auto }
+header { display: flex; justify-content: space-between; padding-block: 18px; font-weight: 700 }
+header strong { font-size: 20px }
+main { padding-bottom: 60px }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; margin: 0 0 10px; text-wrap: balance }
+h2 { font-size: 22px; margin: 0 }
+p { margin: 6px 0 }
+.card { background: var(--paper); border: 4px solid var(--ink); border-radius: 22px; padding: 18px 20px; margin-block: 18px }
+.hello, .scene { display: grid; grid-template-columns: 190px 1fr; gap: 26px; align-items: center }
+.robot { width: 100%; display: block }
+.bubble { position: relative; background: #fff; border: 4px solid var(--ink); border-radius: 26px; padding: 22px 26px; min-height: 150px; display: grid; align-items: center }
+.bubble::before { content: ""; position: absolute; left: -15px; top: calc(50% - 12px); width: 22px; height: 22px; background: #fff; border: solid var(--ink); border-width: 0 0 4px 4px; transform: rotate(45deg) }
+#line { font-size: clamp(24px, 3.8vw, 38px); line-height: 1.2; font-weight: 750; margin: 0; text-wrap: balance }
+#studio.live .bubble { background: var(--sun) } #studio.live .bubble::before { background: var(--sun) }
+#mouth { fill: var(--ink) }
+textarea, select, button { font: inherit; color: inherit }
+textarea { width: 100%; margin-top: 6px; padding: 12px 14px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; resize: vertical }
+label { font-weight: 700 }
+select { min-height: 46px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; padding: 4px 10px; margin-left: 6px; max-width: 100% }
+button { min-height: 48px; padding: 8px 18px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; font-weight: 700; cursor: pointer }
+button.main { background: var(--sun) }
+.card button.main { box-shadow: 0 3px 0 var(--ink) }
+button:hover:not(:disabled) { background: var(--ink); color: #fff }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px }
+.row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 14px }
+.small { font-size: 15px; font-weight: 500 } .card .small { color: var(--soft) }
+#tune { display: block; width: 100%; height: 130px }
+#tune path { fill: none; stroke-linecap: round; stroke-linejoin: round }
+#tune .e { stroke: var(--blue); stroke-width: 10; opacity: .4 } #tune .y { stroke: var(--red); stroke-width: 4 }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; font-weight: 700 } .key .e { color: var(--blue) } .key .y { color: var(--red) }
+summary { font-weight: 700; cursor: pointer }
+#all { padding-left: 0; list-style: none; margin-bottom: 0 }
+#all button { width: 100%; text-align: left; border: 0; border-top: 2px solid #ead9c4; border-radius: 0; background: none; font-weight: 500 }
+#all button[aria-current=true] { font-weight: 800 }
+@media (max-width: 640px) {
+  .hello, .scene { grid-template-columns: 1fr; gap: 12px } .robot { width: 110px }
+  .bubble { min-height: 0 } .bubble::before { display: none } #keys { display: none }
+}
+#state { display: inline-block; margin: 0 0 10px; padding: 4px 14px; border: 3px solid var(--ink); border-radius: 12px; background: var(--paper); font-weight: 700 }
+#state.done { background: var(--ink); color: #fff }
+
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#modes { display: flex; flex-wrap: wrap; align-items: center; gap: 0; border: 0; padding: 0; margin: 0 0 18px }
+#modes label { cursor: pointer }
+#modes input { position: absolute; opacity: 0 }
+#modes span { display: grid; place-items: center; min-height: 48px; padding: 6px 20px; border: 3px solid var(--ink); background: var(--paper) }
+#modes label:first-of-type span { border-radius: 14px 0 0 14px; border-right-width: 0 } #modes label:last-of-type span { border-radius: 0 14px 14px 0 }
+#modes input:checked + span { background: var(--ink); color: #fff }
+#modes input:disabled + span { opacity: .5; cursor: default } #modes input:checked:disabled + span { opacity: .8 }
+#modes input:focus-visible + span { outline: 4px solid var(--blue); outline-offset: 3px }
+#help { margin: 6px 0 6px 18px }
+#now { display: flex; align-items: center; gap: 16px; min-height: 84px; margin-top: 18px; padding: 14px 22px; border: 4px solid var(--ink); border-radius: 22px; background: var(--paper) }
+#say { margin: 0; font-size: clamp(21px, 3vw, 28px); line-height: 1.2; font-weight: 750 }
+#now i { flex: none; width: 34px; height: 34px; display: none }
+#now[data-kind=work] i, #made[data-kind=work]::before { display: block; border: 5px solid #e2cfb8; border-top-color: var(--ink); border-radius: 50%; animation: spin 1s linear infinite }
+#now[data-kind=hear] { background: var(--blue); color: #fff } #now[data-kind=hear] i { display: block; background: #fff; clip-path: polygon(0 32%, 30% 32%, 76% 2%, 76% 98%, 30% 68%, 0 68%) }
+#now[data-kind=turn] { background: var(--red); color: #fff } #now[data-kind=turn] i { display: block; border-radius: 50%; background: #fff; animation: beat .9s ease-in-out infinite alternate }
+#made { display: flex; align-items: center; gap: 10px; font-weight: 700; min-height: 1.5em } #made[data-kind=work]::before { content: ""; width: 20px; height: 20px; border-width: 3px }
+button.big { font-size: 20px; min-height: 58px; padding-inline: 28px }
+@keyframes spin { to { transform: rotate(1turn) } } @keyframes beat { from { transform: scale(.65) } to { transform: scale(1) } }
+@media (prefers-reduced-motion: reduce) { #now i, #made::before { animation-duration: 4s !important } #now[data-kind=turn] i { animation: none } }
+@media (max-width: 640px) { #help { margin-left: 0; width: 100% } #modes span { padding-inline: 14px } }
